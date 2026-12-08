@@ -1,0 +1,36 @@
+# secrets and local config
+.env.local
+.env.*.local
+
+# third-party code fetched at build time (DJI Payload SDK must never be committed)
+third_party/
+
+# build output
+build/
+build-*/
+*.o
+*.a
+*.so
+
+# models and engines (downloaded or built on device)
+models/
+*.onnx
+*.engine
+*.pt
+
+# logs and flight data (may contain GPS positions)
+logs/
+*.mcap
+*.jsonl
+*.rrd
+*.SRT
+run/
+
+# private evidence, never public
+private/
+docs/b0-belege/
+
+# misc
+STOP
+__pycache__/
+.DS_Store

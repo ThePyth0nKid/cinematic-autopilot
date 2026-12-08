@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Privacy, license and safety guards on every push and pull request.
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Forbidden PSDK calls and DJI-owned files
+        run: scripts/check_forbidden.sh
+
+      - name: Scrub working tree and history (public rules; private list via secret if set)
+        env:
+          OSS_SCRUB_SPERRLISTE_INHALT: ${{ secrets.OSS_SCRUB_SPERRLISTE_INHALT }}
+        run: |
+          if [ -n "$OSS_SCRUB_SPERRLISTE_INHALT" ]; then extra=""; else extra="--nur-oeffentlich"; fi
+          python3 tools/scrub/pruefen.py --alle $extra
+          python3 tools/scrub/pruefen.py --historie $extra
+
+      - name: Secret scan (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 git --no-banner --redact /repo

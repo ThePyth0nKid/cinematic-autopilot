@@ -1,0 +1,25 @@
+# PROTECTED - acceptance thresholds. The loop may never lower them to make verify pass.
+# Framing error = distance between target point and person centre, as a fraction of image width.
+framing:
+  S1: { rms: 0.02, max: 0.05 }
+  S2: { rms: 0.04, max: 0.10 }
+  S3: { rms: 0.06, max: 0.15 }
+  S4: { rms: 0.10, max: 0.25 }
+  S6: { rms: 0.05, max: 0.12 }
+estimator_position_rms_m:
+  S2: 0.5
+  S3: 1.0
+  S4: 2.0
+latency_prediction_min_improvement: 0.30
+smoothness:
+  yaw_jerk_rms_dps3: 200      # start value, tighten after first footage review
+  position_jerk_max_mps3: 5.0
+planner:
+  plan_time_p95_ms: 300
+  collisions: 0
+  limit_violations: 0
+  runs_S7: 200
+safety:
+  hold_reaction_max_ms: 100
+vision:
+  id_switches_per_min_max: 1.0

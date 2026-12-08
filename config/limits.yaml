@@ -1,0 +1,15 @@
+# PROTECTED - only the human edits this file.
+# Hard safety limits. Any violation -> HOLD. Conservative start values; adjust after legal check and first flights.
+max_altitude_agl_m: 60
+max_distance_from_home_m: 300
+max_horizontal_speed_mps: 8.0
+max_vertical_speed_mps: 3.0
+max_yaw_rate_dps: 60
+min_horizontal_distance_to_person_m: 5.0
+min_clearance_to_obstacles_m: 4.0
+min_battery_percent_for_new_shot: 40
+min_battery_percent_abort: 30
+watchdog_timeout_ms: 200
+target_lost_timeout_s: 1.5
+arming_file_max_age_s: 30
+geofence_polygon_file: config/geofence.geojson   # set per location before every flight

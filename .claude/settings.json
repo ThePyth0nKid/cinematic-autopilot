@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./config/limits.yaml)",
+      "Write(./config/limits.yaml)",
+      "Edit(./config/metrics.yaml)",
+      "Write(./config/metrics.yaml)",
+      "Edit(./scripts/fly.sh)",
+      "Write(./scripts/fly.sh)",
+      "Edit(./CLAUDE.md)",
+      "Write(./CLAUDE.md)",
+      "Bash(./scripts/fly.sh:*)",
+      "Bash(scripts/fly.sh:*)",
+      "Bash(bash scripts/fly.sh:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(rsync:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git checkout main:*)"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+Cinematic Autopilot
+Copyright 2026 ThePyth0nKid and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Documentation under docs/ is licensed under CC BY 4.0 (see LICENSES/CC-BY-4.0.txt).
+
+Third-party software used at build or run time, NOT included in this repository:
+
+- DJI Payload SDK (https://github.com/dji-sdk/Payload-SDK)
+  Fetched by scripts/fetch_psdk.sh into third_party/psdk. Subject to DJI's license (LICENSE.txt and EULA.txt
+  in that repository). Binaries that link it contain:
+  "Portions copyright (c) 2014-Present DJI. All rights reserved."
+  No DJI file is redistributed here.
+
+- GoogleTest (https://github.com/google/googletest), BSD-3-Clause. Test-only, fetched into third_party/googletest.
+
+- YOLOX (https://github.com/Megvii-BaseDetection/YOLOX), Apache-2.0. Model weights are downloaded, not committed.
+
+Code ideas from ByteTrack (https://github.com/ifzhang/ByteTrack, MIT) will carry its notice where used.

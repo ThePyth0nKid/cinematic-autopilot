@@ -1,0 +1,2 @@
+# Bereits veröffentlichte Commits, deren Autoren- oder Committer-Name nicht geprüft wird (siehe pruefen.py).
+# Eine Commit-SHA je Zeile. Noch keine.
