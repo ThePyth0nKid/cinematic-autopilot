@@ -30,9 +30,8 @@ Ein Kameramann wählt per Tastendruck auf der Fernsteuerung eine Person und eine
 
 | Gerät | Rolle | Verbindung |
 | --- | --- | --- |
-| Mac (Apple Silicon) | Hauptentwicklung, Loop, ARM64-Builds | SSH zum Manifold über das Heimnetz (B0) |
-| Windows-PC mit RTX 4070 (12 GB) | Vision: YOLO-Auswertung und Training | Cluster-Netz, WSL2 |
-| Externe RTX 3060 (12 GB) im Cluster | Nebenjobs: lange Trainings- und Auswerteläufe | Cluster-Netz |
+| Entwicklungsrechner (Apple Silicon) | Hauptentwicklung, Loop, ARM64-Builds | SSH zum Manifold im lokalen Netz |
+| Rechner mit NVIDIA-GPU | Vision: YOLO-Export und Auswertung | lokales Netz |
 | Manifold 3 (Orin NX, ARM64, 100 TOPS) | App, Inferenz, Planung, Regelung | E-Port zur Drohne; SSH `dji@<manifold-ip>` über einen USB-LAN-Adapter in seiner USB-C-Buchse |
 | Matrice 4E | Flug, Kameras 24/70/168 mm, Laser-Entfernungsmesser | Funk zur Fernsteuerung |
 | DJI RC Plus 2 Enterprise mit Pilot 2 | Widgets, Livebild, App-Verwaltung des Manifold, Übernahme | Funk |
@@ -50,7 +49,7 @@ Ein Kameramann wählt per Tastendruck auf der Fernsteuerung eine Person und eine
 - **In den für `dji` lesbaren Pfaden liegen keine PSDK-Entwicklungsdateien** (Header, Bibliothek, Samples). Die DJI-Laufzeit `dji_sdk_agent` läuft. Version 3.18.0 kommt von GitHub (Manifold 3 mit 4E ab 3.15.0). FFmpeg mit Entwicklungsdateien, das die Samples verlangen, ist installiert.
 - Zugang per SSH und VNC (5900, im Browser 6080), Benutzer `dji`.
 - Die USB-C-Buchse des Manifold verbindet keinen Computer (Handbuch v1.2; Windows sah kein Gerät). Zugang über einen USB-LAN-Adapter in dieser Buchse, im Heimnetz per DHCP.
-- Das Manifold hat ein internes USB-Netz (`rndis0`), vermutlich die Verbindung zum Fluggerät. Ob es vom Heimnetz aus erreichbar ist, ist ungeprüft (`ip_forward` = 0).
+- Das Manifold hat ein internes USB-Netz (`rndis0`), vermutlich die Verbindung zum Fluggerät. Ob es vom lokalen Netz aus erreichbar ist, ist ungeprüft (`ip_forward` = 0).
 - Die Systemuhr geht falsch (kein NTP). UTC kommt aus der Telemetrie.
 - DJIs App `Smart3DExplore` läuft bereits als Dienst.
 
@@ -154,7 +153,7 @@ Gestaltungsregeln: naher Vordergrund gibt Parallaxe (Bonus in der Kostenfunktion
 
 Stand nach B0 (2026-12-08). Antworten mit Belegen in `docs/hardware-check.md`, Testaufträge in `docs/flight-tests/B0-*.md`.
 
-- [x] Verbindung Mac ↔ Manifold: nicht per USB-C, sondern über einen USB-LAN-Adapter im Heimnetz. Vom Mac aus erreichbar.
+- [x] Verbindung Mac ↔ Manifold: nicht per USB-C, sondern über einen USB-LAN-Adapter im lokalen Netz.
 - [x] OS, Jetson/L4T-Version, CUDA, TensorRT, Python-Pakete auf dem Manifold: geklärt.
 - [x] Installierte PSDK-Version: keine; 3.18.0 von GitHub verwenden.
 - [ ] Stereo-Bilder der Hinderniskameras über die PSDK auf der 4E verfügbar? → `B0-streams`

@@ -13,7 +13,7 @@ Abhängigkeiten stehen in Klammern. Eine Aufgabe startet erst, wenn alle Abhäng
 
 ## Änderungen nach B0
 
-1. Neue Aufgabe **A00** (Mensch): Arbeitsplatz Mac vorbereiten. Die Platte ist zu 96 % voll, cmake fehlt.
+1. Neue Aufgabe **A00** (Mensch): Arbeitsplatz vorbereiten (freier Speicher, cmake).
 2. **A01:** Das Ziel-Binary entsteht mit GCC 10 für Ubuntu 20.04 (glibc 2.31, libstdc++ 6.0.28), mit einem Sysroot für CUDA 11.4, TensorRT 8.5.2 und OpenCV 4.5.4. `verify` prüft das.
 3. **A02:** Zeit-Interface, weil die Systemuhr des Manifold falsch geht.
 4. **A09:** Sonnenstand nur aus der UTC der Telemetrie.
@@ -32,7 +32,7 @@ Abhängigkeiten stehen in Klammern. Eine Aufgabe startet erst, wenn alle Abhäng
 | GPU-Stack | CUDA 11.4, cuDNN 8.6, TensorRT 8.5.2, DeepStream 6.3, OpenCV 4.5.4 mit CUDA |
 | Compiler auf dem Gerät | GCC 9.4, cmake 3.16 |
 | PSDK | keine Entwicklungsdateien in lesbaren Pfaden; Version 3.18.0 von GitHub |
-| Zugang | SSH `dji@<manifold-ip>` über USB-LAN-Adapter im Heimnetz |
+| Zugang | SSH `dji@<manifold-ip>` über USB-LAN-Adapter im lokalen Netz |
 | Systemuhr | unzuverlässig (kein NTP); Zeit aus Telemetrie |
 
 ---
@@ -42,7 +42,7 @@ Abhängigkeiten stehen in Klammern. Eine Aufgabe startet erst, wenn alle Abhäng
 Ziel: Planer, Regler, Tracking-Logik, Sicherheit und Simulation sind fertig und gemessen, bevor die Drohne überhaupt angeschlossen ist.
 
 ### A00 Arbeitsplatz Mac · MENSCH
-- Mindestens 30 GB frei auf dem Mac (Stand B0: 7,8 GB frei, 96 % belegt).
+- Mindestens 30 GB frei auf dem Entwicklungsrechner.
 - `brew install cmake ninja`, Docker Desktop läuft, Claude Code aktuell (`claude update`).
 - SSH-Schlüssel des Mac beim Manifold eintragen (für Phase B).
 - **Verify:** `df -h ~` zeigt ≥ 30 GB frei; `cmake --version` ≥ 3.22; `docker run --rm --platform linux/arm64 ubuntu:20.04 true` endet mit Exit 0.
@@ -119,7 +119,7 @@ Ziel: Planer, Regler, Tracking-Logik, Sicherheit und Simulation sind fertig und 
 - Kosten: Abstand zu Hindernissen, Verdeckung (Raycast), Sonnenstand, Parallaxe, Dynamik, Akku, Geofence, 180-Grad-Regel.
 - Der Sonnenstand kommt aus Position und **Telemetrie-UTC**. Ohne UTC entfällt der Sonnen-Term, der Planer läuft weiter.
 - Neuplanung 2–5 Hz relativ zur Ziel-Prädiktion.
-- Die 200 Läufe S7 dürfen auf einem Cluster-Runner laufen.
+- Die 200 Läufe S7 dürfen auf einem separaten Rechner laufen.
 - **Verify (Sim S7):**
   - Null Kollisionen und null Grenzverletzungen über 200 Läufe.
   - Mindestabstand zu Hindernissen ≥ Wert aus `limits.yaml`.
@@ -139,7 +139,7 @@ Ziel: Planer, Regler, Tracking-Logik, Sicherheit und Simulation sind fertig und 
 - **Verify:** `tools/metrics` erfüllt alle Schwellen aus `config/metrics.yaml` für jede Kombination; Ergebnis-Tabelle in `docs/sim-report.md`.
 
 ### A12 Vision-Pipeline offline · AUTO (A02)
-- YOLO-Personenmodell plus ByteTrack oder BoT-SORT mit Re-ID auf Videodateien (öffentliche Testclips oder eigene Drohnenclips in `data/clips/`). Läuft auf dem Windows-PC in WSL2 (RTX 4070).
+- YOLO-Personenmodell plus ByteTrack oder BoT-SORT mit Re-ID auf Videodateien (öffentliche Testclips oder eigene Drohnenclips in `data/clips/`). Läuft auf einem Rechner mit NVIDIA-GPU.
 - Export nach ONNX mit **opset ≤ 17** und FP16-tauglich, passend zu TensorRT 8.5.2 auf dem Manifold. Die TensorRT-Engine wird erst in B3 auf dem Gerät gebaut.
 - **Verify:**
   - Auf den Testclips liegen die ID-Wechsel pro Minute unter dem Wert in `config/metrics.yaml`.
