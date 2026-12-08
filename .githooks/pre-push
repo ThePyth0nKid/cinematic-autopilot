@@ -3,7 +3,7 @@
 # Activate once per clone:  git config core.hooksPath .githooks
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-py=python3; command -v python3 >/dev/null || py=python
+py=python3; "$py" -c "pass" >/dev/null 2>&1 || py=python
 "$py" tools/scrub/pruefen.py --historie
 scripts/check_forbidden.sh
 if command -v gitleaks >/dev/null; then
