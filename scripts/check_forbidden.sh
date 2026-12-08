@@ -13,7 +13,7 @@ code_dirs=()
 for d in src apps tests tools; do [[ -d "$d" ]] && code_dirs+=("$d"); done
 
 if ((${#code_dirs[@]})); then
-  forbidden='DISABLE_RC_LOST_ACTION|SetRCLostAction|Set[A-Za-z]*ObstacleAvoidance[A-Za-z]*|StartTakeoff|TurnOnMotors|EmergencyStopMotor'
+  forbidden='DISABLE_RC_LOST_ACTION|SetRCLostAction|Set[A-Za-z]*ObstacleAvoidance[A-Za-z]*|StartTakeoff|TurnOnMotors|EmergencyStopMotor|SHAKE_MOTOR'
   if hits="$(grep -rnE "$forbidden" "${code_dirs[@]}" --include='*.c' --include='*.cc' --include='*.cpp' --include='*.h' --include='*.hpp' 2>/dev/null)"; then
     echo "FAIL: forbidden PSDK call (failsafe/obstacle avoidance/motor start):" >&2
     echo "$hits" >&2
